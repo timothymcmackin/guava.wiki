@@ -69,7 +69,7 @@ Immutable objects have many advantages:
 This example shows how you can create a defensive copy of a collection within a class.
 The constructor for this class accepts a mutable collection and makes an immutable copy as an instance variable.
 Callers can access this instance variable but not add or remove values.
-However, they can reassign the variable to a new value.
+The `final` keyword prevents callers from reassigning the variable to a new value.
 
 ```java
 import java.util.Set;
@@ -77,7 +77,7 @@ import java.util.Set;
 import com.google.common.collect.ImmutableSet;
 
 public class MyClass {
-  ImmutableSet<String> myClassCollection;
+  final ImmutableSet<String> myClassCollection;
 
   // Constructor
   MyClass(Set<String> passedClassValues) {
