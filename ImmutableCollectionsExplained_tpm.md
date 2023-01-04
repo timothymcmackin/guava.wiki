@@ -66,6 +66,13 @@ Immutable objects have many advantages:
 *   They are thread safe, because multiple threads can use them with no risk of race conditions.
 *   They are more memory-efficient because they don't need to support mutation. For more information, see this analysis of the memory cost of different data structures: [ElementCostInDataStructures.txt](https://github.com/DimitrisAndreou/memory-measurer/blob/master/ElementCostInDataStructures.txt).
 
+You can use JDK methods such as `Collections.unmodifiableList()` to create immutable copies of collections, but these copies still have the overhead of mutable collections, such as concurrent modification checks and extra space in hash tables.
+These methods also preserve the original mutable collections, which other objects might be able to access.
+
+In short, if you don't intend to modify a collection, it's good practice to create it from an immutable type or defensively copy it into an immutable collection.
+
+## Making defensive copies
+
 This example shows how you can create a defensive copy of a collection within a class.
 The constructor for this class accepts a mutable collection and makes an immutable copy as an instance variable.
 Callers can access this instance variable but not add or remove values.
@@ -87,11 +94,6 @@ public class MyClass {
 
 }
 ```
-
-You can use JDK methods such as `Collections.unmodifiableList()` to create immutable copies of collections, but these copies still have the overhead of mutable collections, such as concurrent modification checks and extra space in hash tables.
-These methods also preserve the original mutable collections, which other objects might be able to access.
-
-In short, if you don't intend to modify a collection, it's good practice to create it from an immutable type or defensively copy it into an immutable collection.
 
 ## Creating immutable collections
 
