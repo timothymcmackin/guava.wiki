@@ -16,6 +16,7 @@
     * [[Throwables|ThrowablesExplained]]
   * Collections
     * [[Immutable collections|ImmutableCollectionsExplained]]
+    * [[Immutable collections (TPM edit)|ImmutableCollectionsExplained_tpm]]
     * [[New collection types|NewCollectionTypesExplained]]
       * [[Multiset|NewCollectionTypesExplained#multiset]]
       * [[Multimap|NewCollectionTypesExplained#multimap]]
