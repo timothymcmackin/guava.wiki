@@ -64,7 +64,7 @@ Immutable objects have many advantages:
 *   They can be part of defensive programming to prevent future bugs.
 *   They are safe for use by untrusted libraries.
 *   They are thread safe, because multiple threads can use them with no risk of race conditions.
-*   They are more memory-efficient because they don't need to support mutation. For more information, see this analysis of the memory cost of different data structures: [ElementCostInDataStructures.txt](https://github.com/DimitrisAndreou/memory-measurer/blob/master/ElementCostInDataStructures.txt).
+*   They are more memory-efficient because they don't need to support mutation. For more information, see [Performance enhancements for copying collections][performance-enhancements].
 
 You can use JDK methods such as `Collections.unmodifiableList()` to create immutable copies of collections, but these copies still have the overhead of mutable collections, such as concurrent modification checks and extra space in hash tables.
 These methods also preserve the original mutable collections, which other objects might be able to access.
@@ -211,7 +211,11 @@ For example, you can get the 5th smallest element in an `ImmutableSortedSet` obj
 This returned `ImmutableList` object is frequently a constant-overhead view of the original collection rather than an explicit copy, which is often more efficient than an ordinary Java list object.
 For example, the `ImmutableList` object can use the efficient `contains()` methods in the Guava class.
 
+For more information about performance, see this comparison of the cost per element in major data structures offered by Java and Guava: [ElementCostInDataStructures.txt](https://github.com/DimitrisAndreou/memory-measurer/blob/master/ElementCostInDataStructures.txt).
+
 [using-and-avoiding-null]: UsingAndAvoidingNullExplained
+
+[performance-enhancements]: #performance-enhancements-for-copying-collections
 
 [`ImmutableCollection`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableCollection.html
 [`ImmutableList`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableList.html
