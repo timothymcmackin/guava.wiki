@@ -1,4 +1,4 @@
-# Immutable collections
+# Immutable collections (TPM edit)
 
 Guava provides immutable versions of core JDK and Guava collection types.
 These types behave like the other collection types, but they cannot be changed after they are initialized.
@@ -172,57 +172,42 @@ public static final ImmutableSet<Color> MY_COLORS =
     .build();
 ```
 
+## Performance enhancements for copying collections
 
+Aside from being more memory-efficient than types that support mutation, Guava immutable types improve performance by avoiding copying data when it is safe to do so.
+These enhancements improve performance when you make defensive copies of collections.
 
-
-### `copyOf` is smarter than you think
-
-It is useful to remember that `ImmutableXXX.copyOf` attempts to avoid copying
-the data when it is safe to do so -- the exact details are unspecified, but the
-implementation is typically "smart". For example,
+For example, this function makes a defensive copy of a collection.
+Because the original collection is immutable, the `ImmutableList.copyOf()` method calls the original collection's `asList()` method instead of making a full copy of the collection's elements:
 
 ```java
-ImmutableSet<String> foobar = ImmutableSet.of("foo", "bar", "baz");
-thingamajig(foobar);
+import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.ImmutableList;
 
-void thingamajig(Collection<String> collection) {
-   ImmutableList<String> defensiveCopy = ImmutableList.copyOf(collection);
+ImmutableSet<String> originalCollection = ImmutableSet.of("foo", "bar", "baz");
+doSomething(originalCollection);
+
+void doSomething(Collection<String> passedCollection) {
+   ImmutableList<String> defensiveCopy = ImmutableList.copyOf(passedCollection);
    ...
 }
 ```
 
-In this code, `ImmutableList.copyOf(foobar)` will be smart enough to just return
-`foobar.asList()`, which is a constant-time view of the `ImmutableSet`.
+The exact details are unspecified, but in general, the Guava `copyOf()` methods avoid making a copy of the input collection where possible.
+However, they make a full copy of the input collection in these cases:
 
-As a general heuristic, `ImmutableXXX.copyOf(ImmutableCollection)` tries to
-avoid a linear-time copy if
+*   If it's not possible to use the underlying data structures in constant time.
+For example, `ImmutableSet.copyOf(ImmutableList)` can't be done in constant time because the operation takes longer for longer lists.
+*   If copying the collection could cause memory leaks.
+For example, if you have a large list and copy certain elements fomr it with code such as `ImmutableList.copyOf(myHugeList.subList(0, 10))`, the `copyOf()` method copies the elements to avoid accidentally retaining references to the original list.
+*   If the semantics are not compatible.
+For example, creating an `ImmutableSet` object from a copy of an `ImmutableSortedSet` object as in the code `ImmutableSet.copyOf(myImmutableSortedSet)` performs an explicit copy because `hashCode()` and `equals` used by `ImmutableSet` have different semantics from the comparator-based behavior of `ImmutableSortedSet`.
 
-*   it's possible using the underlying data structures in constant time. For
-    example, `ImmutableSet.copyOf(ImmutableList)` can't be done in constant
-    time.
-*   it wouldn't cause memory leaks -- for example, if you have
-    `ImmutableList<String> hugeList`, and you do
-    `ImmutableList.copyOf(hugeList.subList(0, 10))`, an explicit copy is
-    performed, so as to avoid accidentally holding on to references in
-    `hugeList` that aren't needed.
-*   it won't change semantics -- so `ImmutableSet.copyOf(myImmutableSortedSet)`
-    will perform an explicit copy, because the `hashCode()` and `equals` used by
-    `ImmutableSet` have different semantics from the comparator-based behavior
-    of `ImmutableSortedSet`.
+Also, you can get an [`ImmutableList`] object from any Guava immutable collection by calling the collection's `asList()` method.
+For example, you can get the 5th smallest element in an `ImmutableSortedSet` object with the code `sortedSet.asList().get(5)`.
 
-This helps minimize the performance overhead of good defensive programming
-style.
-
-### `asList`
-
-All immutable collections provide an `ImmutableList` view via `asList()`, so --
-for example -- even if you have data stored as an `ImmutableSortedSet`, you can
-get the `k`th smallest element with `sortedSet.asList().get(k)`.
-
-The returned `ImmutableList` is frequently -- not always, but frequently -- a
-constant-overhead view, rather than an explicit copy. That said, it's often
-smarter than your average `List` -- for example, it'll use the efficient
-`contains` methods of the backing collection.
+This returned `ImmutableList` object is frequently a constant-overhead view of the original collection rather than an explicit copy, which is often more efficient than an ordinary Java list object.
+For example, the `ImmutableList` object can use the efficient `contains()` methods in the Guava class.
 
 [using-and-avoiding-null]: UsingAndAvoidingNullExplained
 
