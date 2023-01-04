@@ -199,7 +199,7 @@ However, they make a full copy of the input collection in these cases:
 *   If it's not possible to use the underlying data structures in constant time.
 For example, `ImmutableSet.copyOf(ImmutableList)` can't be done in constant time because the operation takes longer for longer lists.
 *   If copying the collection could cause memory leaks.
-For example, if you have a large list and copy certain elements fomr it with code such as `ImmutableList.copyOf(myHugeList.subList(0, 10))`, the `copyOf()` method copies the elements to avoid accidentally retaining references to the original list.
+For example, if you have a large list and copy certain elements from it with code such as `ImmutableList.copyOf(myHugeList.subList(0, 10))`, the `copyOf()` method copies the elements to avoid accidentally retaining references to the original list.
 *   If the semantics are not compatible.
 For example, creating an `ImmutableSet` object from a copy of an `ImmutableSortedSet` object as in the code `ImmutableSet.copyOf(myImmutableSortedSet)` performs an explicit copy because `hashCode()` and `equals` used by `ImmutableSet` have different semantics from the comparator-based behavior of `ImmutableSortedSet`.
 
