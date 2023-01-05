@@ -141,7 +141,7 @@ For example, if one class copies an input variable and passes that copy to anoth
 Guava types see that the effective code is `ImmutableList.copyOf(ImmutableList.copyOf(inputList))` and recognize that they need to copy the variable only once.
 
 Sometimes, Guava classes skip copying collections entirely.
-In the following example, the input collection is immutable, the `ImmutableList.copyOf()` method calls the original collection's `asList()` method instead of making a full copy of the collection's elements:
+In the following example, the input collection is immutable, so the `ImmutableList.copyOf()` method calls the original collection's `asList()` method instead of making a full copy of the collection's elements:
 
 ```java
 ImmutableSet<String> originalCollection = ImmutableSet.of("one", "two", "three");
