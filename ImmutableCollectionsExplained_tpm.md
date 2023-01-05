@@ -12,22 +12,6 @@ If you need to use null values, consider converting a collection that permits nu
 For more information about working with null values, see [Using and avoiding null][using-and-avoiding-null].
 *   Elements retain the order in which they were added to the collection at creation time, unless the type sorts them, as in [`ImmutableSortedSet`], [`ImmutableSortedMap`], and [`ImmutableSortedMultiset`].
 
-    For example, this code creates an unsorted set of letters out of alphabetical order, removing duplicates:
-
-    ```java
-    ImmutableSet<String> mySet = ImmutableSet.of("d", "c", "a", "b", "d");
-    System.out.println(String.join(", ", mySet));
-    // d, c, a, b
-    ```
-
-    Passing the same letters to the `ImmutableSortedSet.of()` method creates an alphabetical collection of letters, again removing duplicates:
-
-    ```java
-    ImmutableSortedSet<String> mySet = ImmutableSortedSet.of("d", "c", "a", "b", "d");
-    System.out.println(String.join(", ", mySet));
-    // a, b, c, d
-    ```
-
 For more details about how Guava immutable types behave, see the notes to the [`ImmutableCollection`] interface.
 
 ## Immutable types
