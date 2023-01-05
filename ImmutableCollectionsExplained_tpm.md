@@ -67,13 +67,13 @@ import java.util.Set;
 
 import com.google.common.collect.ImmutableSet;
 
-public class MyClass {
-  final ImmutableSet<String> myClassCollection;
+public class ExampleClass {
+  final ImmutableSet<String> classCollection;
 
   // Constructor
-  MyClass(Set<String> passedClassValues) {
+  ExampleClass(Set<String> passedClassValues) {
     // Create a defensive copy of the passed collection
-    this.myClassCollection = ImmutableSet.copyOf(passedClassValues);
+    this.classCollection = ImmutableSet.copyOf(passedClassValues);
   }
 
 }
@@ -89,11 +89,11 @@ To create an immutable collection from literal values, use the Guava type's `of(
 These examples create `ImmutableSet` and `ImmutableMap` objects:
 
 ```java
-ImmutableSet<String> myImmutableSet = ImmutableSet.of("a", "b", "c");
-System.out.println(String.join(", ", myImmutableSet)); // a, b, c
+ImmutableSet<String> threeLetterSet = ImmutableSet.of("a", "b", "c");
+System.out.println(String.join(", ", threeLetterSet)); // a, b, c
 
-ImmutableMap<String, Integer> myImmutableMap = ImmutableMap.of("a", 1, "b", 2, "c", 3);
-System.out.println(myImmutableMap.toString()); // {a=1, b=2, c=3}
+ImmutableMap<String, Integer> threeLetterMap = ImmutableMap.of("a", 1, "b", 2, "c", 3);
+System.out.println(threeLetterMap.toString()); // {a=1, b=2, c=3}
 ```
 
 ### Copying other collections
@@ -102,21 +102,21 @@ To create an immutable version of another collection, use the Guava type's `copy
 These examples create `ImmutableList` and `ImmutableMap` objects:
 
 ```java
-List<String> myMutableList = new ArrayList<String>();
-myMutableList.add("one");
-myMutableList.add("two");
-myMutableList.add("three");
+List<String> exampleMutableList = new ArrayList<String>();
+exampleMutableList.add("one");
+exampleMutableList.add("two");
+exampleMutableList.add("three");
 
-ImmutableList<String> myImmutableList = ImmutableList.copyOf(myMutableList);
-System.out.println(String.join(", ", myImmutableList)); // one, two, three
+ImmutableList<String> exampleImmutableList = ImmutableList.copyOf(myMutableList);
+System.out.println(String.join(", ", exampleImmutableList)); // one, two, three
 
-Map<String, String> myMutableMap = new HashMap<String, String>();
-myMutableMap.put("key1", "value1");
-myMutableMap.put("key2", "value2");
-myMutableMap.put("key3", "value3");
+Map<String, String> exampleMutableMap = new HashMap<String, String>();
+exampleMutableMap.put("key1", "value1");
+exampleMutableMap.put("key2", "value2");
+exampleMutableMap.put("key3", "value3");
 
-ImmutableMap<String, String> myImmutableMap = ImmutableMap.copyOf(myMutableMap);
-System.out.println(myImmutableMap.toString()); // {one=two, three=four, five=six}
+ImmutableMap<String, String> exampleImmutableMap = ImmutableMap.copyOf(exampleMutableMap);
+System.out.println(exampleImmutableMap.toString()); // {one=two, three=four, five=six}
 ```
 
 ### Using a builder
@@ -125,11 +125,16 @@ To create an immutable collection with a chain of methods in the builder pattern
 This example uses a chain of methods to create an `ImmutableSet` object:
 
 ```java
-public static final ImmutableSet<Color> MY_COLORS =
-  ImmutableSet.<Color>builder()
-    .addAll(WEBSAFE_COLORS)
-    .add(new Color(0, 191, 255))
-    .build();
+List<Color> RGB = new ArrayList<Color>(Arrays.asList(
+  Color.RED,
+  Color.GREEN,
+  Color.BLUE
+));
+
+ImmutableList<Color> exampleColors = ImmutableList.<Color>builder()
+  .addAll(RGB)
+  .add(Color.YELLOW)
+  .build();
 ```
 
 ## Performance enhancements for copying collections
@@ -148,8 +153,8 @@ ImmutableSet<String> originalCollection = ImmutableSet.of("one", "two", "three")
 doSomething(originalCollection);
 
 void doSomething(Collection<String> passedCollection) {
-   ImmutableList<String> defensiveCopy = ImmutableList.copyOf(passedCollection);
-   ...
+  ImmutableList<String> defensiveCopy = ImmutableList.copyOf(passedCollection);
+  ...
 }
 ```
 
