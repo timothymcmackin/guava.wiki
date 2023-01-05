@@ -135,13 +135,16 @@ public static final ImmutableSet<Color> MY_COLORS =
 ## Performance enhancements for copying collections
 
 Aside from being more memory-efficient than types that support mutation, Guava immutable types improve performance by avoiding copying data when it is safe to do so.
-These enhancements improve performance when you make defensive copies of collections.
 
-For example, this function makes a defensive copy of a collection.
-Because the original collection is immutable, the `ImmutableList.copyOf()` method calls the original collection's `asList()` method instead of making a full copy of the collection's elements:
+These enhancements improve performance when you make repeated defensive copies of collections.
+For example, if one class copies an input variable and passes that copy to another class that also makes a defensive copy, that inner class effectively copies the variable twice.
+Guava types see that the effective code is `ImmutableList.copyOf(ImmutableList.copyOf(inputList))` and recognize that they need to copy the variable only once.
+
+Sometimes, Guava classes skip copying collections entirely.
+In the following example, the input collection is immutable, the `ImmutableList.copyOf()` method calls the original collection's `asList()` method instead of making a full copy of the collection's elements:
 
 ```java
-ImmutableSet<String> originalCollection = ImmutableSet.of("foo", "bar", "baz");
+ImmutableSet<String> originalCollection = ImmutableSet.of("one", "two", "three");
 doSomething(originalCollection);
 
 void doSomething(Collection<String> passedCollection) {
