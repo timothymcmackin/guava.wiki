@@ -6,7 +6,7 @@ Specifically, elements cannot be added, removed, or replaced.
 
 These types have a few other differences from other types:
 
-*   Guava immutable collections reject null values.
+*   Guava immutable collections throw a `NullPointerException` if you add null values to them.
 Rejecting null values is a design decision based on a study of Google's internal code base, which indicated that 95% of the time, rejecting null values made sense.
 If you need to use null values, consider converting a collection that permits null values to an unmodifiable list with methods such as `java.util.Collections.unmodifiableList()`.
 For more information about working with null values, see [Using and avoiding null][using-and-avoiding-null].
