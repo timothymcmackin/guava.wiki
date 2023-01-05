@@ -1,6 +1,6 @@
 # Immutable collections (TPM edit)
 
-Guava provides immutable versions of core JDK and Guava collection types.
+Guava provides immutable versions of core JDK and Guava collection types for defensive programming and improved performance.
 These types behave like the other collection types, but they cannot be changed after they are initialized.
 Specifically, elements cannot be added, removed, or replaced.
 
