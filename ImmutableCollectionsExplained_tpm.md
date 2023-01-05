@@ -111,9 +111,9 @@ ImmutableList<String> myImmutableList = ImmutableList.copyOf(myMutableList);
 System.out.println(String.join(", ", myImmutableList)); // one, two, three
 
 Map<String, String> myMutableMap = new HashMap<String, String>();
-myMutableMap.put("one", "two");
-myMutableMap.put("three", "four");
-myMutableMap.put("five", "six");
+myMutableMap.put("key1", "value1");
+myMutableMap.put("key2", "value2");
+myMutableMap.put("key3", "value3");
 
 ImmutableMap<String, String> myImmutableMap = ImmutableMap.copyOf(myMutableMap);
 System.out.println(myImmutableMap.toString()); // {one=two, three=four, five=six}
