@@ -122,7 +122,7 @@ System.out.println(exampleImmutableMap.toString()); // {key1=value1, key2=value2
 ### Using a builder
 
 To create an immutable collection with a chain of methods in the builder pattern, use methods in the Guava type such as `add()` and `addAll()` and end with `build()`.
-This example uses a chain of methods to create an `ImmutableSet` object:
+This example uses a chain of methods to create an `ImmutableList` object:
 
 ```java
 List<Color> RGB = new ArrayList<Color>(Arrays.asList(
