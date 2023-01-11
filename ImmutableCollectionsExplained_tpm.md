@@ -116,7 +116,7 @@ exampleMutableMap.put("key2", "value2");
 exampleMutableMap.put("key3", "value3");
 
 ImmutableMap<String, String> exampleImmutableMap = ImmutableMap.copyOf(exampleMutableMap);
-System.out.println(exampleImmutableMap.toString()); // {one=two, three=four, five=six}
+System.out.println(exampleImmutableMap.toString()); // {key1=value1, key2=value2, key3=value3}
 ```
 
 ### Using a builder
